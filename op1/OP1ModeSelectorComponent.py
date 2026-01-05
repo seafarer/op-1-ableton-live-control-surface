@@ -142,9 +142,9 @@ class OP1ModeSelectorComponent(ModeSelectorComponent):
 
         self.back_to_arranger_button = ButtonElement(True, MIDI_CC_TYPE,
                                                      consts.CHANNEL, consts.OP1_SEQ_BUTTON)
- 
 
-
+        # Initialize channel strip for selected track
+        self._channel_strip = None
 
 
 
@@ -287,12 +287,14 @@ class OP1ModeSelectorComponent(ModeSelectorComponent):
         # updating current mode index
         self._current_mode = self._mode_index
 
+        # Get the currently selected channel strip
+        self._channel_strip = self._mixer.selected_strip()
+
         # based on current mode, perform necessay re mappings
         if (self._mode_index == consts.OP1_MODE_PERFORM):
             # nothing is done for perform mode
             self._parent.log("PERFORM MODE")
 
-            self._channel_strip = self._mixer.selected_strip()
             # perform track assignments
             self._channel_strip.set_volume_control(self._encoder_1)
             self._channel_strip.set_pan_control(self._encoder_2)

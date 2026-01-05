@@ -17,7 +17,14 @@ following webpage: http://www.gnu.org/licenses/gpl-2.0.html
 
 ===
 
-LAST UPDATE - 22 Mar 2021
+LAST UPDATE - 5 Jan 2026
+- Fixed critical bugs preventing control surface from working in Ableton Live 10.1.43:
+  * Fixed missing browser_toggle_button reference causing crashes on disconnect
+  * Fixed uninitialized _channel_strip causing crashes when switching modes
+  * Fixed Python 3 incompatibility in translate() method for OP-1 display text
+  * Added bounds checking to SysEx message handler to prevent IndexError
+
+22 Mar 2021
 - port to Ableton Live 11 (Python3)
 
 28 Jul 2017

@@ -265,7 +265,7 @@ class OP1(ControlSurface):
             self.selected_scene_changed()
 
     def handle_sysex(self, midi_bytes):
-        if ((midi_bytes[6] == 32) and (midi_bytes[7] == 118)):
+        if len(midi_bytes) > 7 and ((midi_bytes[6] == 32) and (midi_bytes[7] == 118)):
             self.device_connected = True
             self.log("OP-1 CONNECTED. SENDING ABLETON LIVE MODE INIT SEQUENCE")
             self._send_midi(self.enable_sequence)
@@ -741,7 +741,6 @@ class OP1(ControlSurface):
         self._session.set_scene_bank_buttons(None, None)
 
         # removing misc listeners
-        self.browser_toggle_button.remove_value_listener(self.browser_toggle_button_callback)
         self.mainview_toggle_button.remove_value_listener(self.mainview_toggle_button_callback)
         self.detailview_toggle_button.remove_value_listener(self.detailview_toggle_button_callback)
         self.clear_track_button.remove_value_listener(self.clear_track_button_callback)

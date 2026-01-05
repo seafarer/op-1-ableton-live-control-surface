@@ -17,7 +17,13 @@ following webpage: http://www.gnu.org/licenses/gpl-2.0.html
 
 ===
 
-LAST UPDATE - 28 Jul 2017
+LAST UPDATE - 5 Jan 2026
+- Fixed critical bugs preventing control surface from working in Ableton Live 10.1.43:
+  * Fixed missing browser_toggle_button reference causing crashes on disconnect
+  * Fixed uninitialized _channel_strip causing crashes when switching modes
+  * Added bounds checking to SysEx message handler to prevent IndexError
+
+28 Jul 2017
 - code cleanup
 - docs
 
